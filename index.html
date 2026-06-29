@@ -62,6 +62,32 @@
         .animate-fade-in {
             animation: fadeIn 0.25s ease-out forwards;
         }
+
+        /* Eyeball-catcher animations for the Free Test toast */
+        @keyframes float-wiggle {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-5px) rotate(1.5deg);
+            }
+            66% {
+                transform: translateY(-2px) rotate(-1.5deg);
+            }
+        }
+        
+        @keyframes card-glow {
+            0%, 100% {
+                box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.5), 0 8px 10px -6px rgba(20, 184, 166, 0.5);
+            }
+            50% {
+                box-shadow: 0 20px 35px -5px rgba(20, 184, 166, 0.95), 0 12px 15px -6px rgba(20, 184, 166, 0.95);
+            }
+        }
+
+        .eyecatcher-toast {
+            animation: float-wiggle 3s ease-in-out infinite, card-glow 2.2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans text-dark-text bg-white antialiased overflow-x-hidden">
@@ -175,7 +201,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4 4-4 4m6-8l4 4-4 4"></path>
                             </svg>
                         </a>
-                        <a href="tel:+919876543210" class="bg-white border border-slate-200 text-slate-800 text-center px-8 py-4 rounded-xl text-base font-semibold shadow-sm hover:bg-slate-50 transition-all duration-300 flex items-center justify-center gap-2">
+                        <a href="tel:+91987654321" class="bg-white border border-slate-200 text-slate-800 text-center px-8 py-4 rounded-xl text-base font-semibold shadow-sm hover:bg-slate-50 transition-all duration-300 flex items-center justify-center gap-2">
                             <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.26.96l-1.42 1.42a13.354 13.354 0 005.168 5.168l1.42-1.42a1 1 0 01.96-.26l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                             </svg>
@@ -1004,8 +1030,8 @@
                             </div>
                             <div class="flex flex-col">
                                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Call Directly</span>
-                                <a href="tel:+919876543210" class="text-slate-600 text-sm font-semibold mt-1 hover:text-primary transition-colors">
-                                    +91 98765 43210
+                                <a href="tel:+91987654321" class="text-slate-600 text-sm font-semibold mt-1 hover:text-primary transition-colors">
+                                    +91 98765 4321
                                 </a>
                             </div>
                         </div>
@@ -1026,10 +1052,10 @@
 
                         <!-- CTA Quick Actions -->
                         <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-50">
-                            <a href="tel:+919876543210" class="bg-teal-50 hover:bg-teal-100 text-primary text-center py-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
+                            <a href="tel:+91987654321" class="bg-teal-50 hover:bg-teal-100 text-primary text-center py-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
                                 📞 Call Now
                             </a>
-                            <a href="https://wa.me/919876543210" target="_blank" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-center py-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
+                            <a href="https://wa.me/91987654321" target="_blank" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-center py-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
                                 💬 WhatsApp
                             </a>
                             <a href="https://www.google.com/maps/place/Dr.+Samarpan+Jain.+Tirthankar+Physiotherapy+Clinic+and+Rehabilitation+Centre/@26.2098869,78.195316,864m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3976c57c56cb7231:0xbe6a369c847b01f5!8m2!3d26.2098869!4d78.195316!16s%2Fg%2F11zg342f31!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-center py-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
@@ -1127,16 +1153,16 @@
     </button>
 
     <!-- Free Test Floating Notification -->
-    <a href="#pain-finder" class="fixed bottom-5 right-5 z-30 bg-white border border-slate-100 hover:border-teal-200 shadow-lg px-4.5 py-3 rounded-2xl flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl group">
+    <a href="#pain-finder" class="fixed bottom-5 right-5 z-30 bg-gradient-to-r from-teal-600 to-emerald-500 border border-teal-400/20 text-white px-4.5 py-3 rounded-2xl flex items-center gap-3.5 transition-all duration-300 hover:scale-105 group eyecatcher-toast">
         <span class="relative flex h-3.5 w-3.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-500"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
         </span>
         <div class="flex flex-col">
-            <span class="text-xs font-bold text-slate-800 tracking-tight leading-none mb-0.5">Free Test ?</span>
-            <span class="text-[9px] text-slate-400 font-bold tracking-wider uppercase">Find Pain Points</span>
+            <span class="text-xs font-bold text-white tracking-tight leading-none mb-0.5">Free Test ?</span>
+            <span class="text-[9px] text-teal-100 font-bold tracking-wider uppercase">Find Pain Points</span>
         </div>
-        <span class="bg-teal-50 text-teal-600 p-1.5 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+        <span class="bg-white/20 text-white p-1.5 rounded-lg group-hover:bg-white group-hover:text-teal-700 transition-all">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
             </svg>
